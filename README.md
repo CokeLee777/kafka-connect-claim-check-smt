@@ -1,3 +1,5 @@
+
+
 # Kafka Connect Claim Check SMT
 This repository provides an open-source Single Message Transform (SMT) for Kafka Connect that implements the Claim Check pattern. 
 It enables efficient handling of large message payloads by storing them in external storage and passing only references through Kafka topics.
@@ -272,8 +274,8 @@ To use the ClaimCheck SMT, you'll need to configure it in your Kafka Connect con
 #### Usage
 
 Once configured and deployed, the ClaimCheck SMT will automatically intercept messages, offload their payloads to the
-configured storage, and replace the original payload with a small JSON object containing the metadata needed to retrieve
-the original message.
+configured storage, and replace the original payload with a placeholder, adding a `smt-toolkit-claim-check-reference`
+header that contains the metadata needed to retrieve the original message.
 
 Consumers can then use a corresponding deserializer or another SMT to retrieve the full message content from the
 external storage using the claim check.
